@@ -1,13 +1,15 @@
 const express = require('express');
-const PORT = 8080;
 const sequelize = require("./database/database");
+const PORT = process.env.PORT;
+
 const router = require('./routes/studentRouter');
+const gradeRouter = require('./routes/gradeRouter');
 
 const app = express();
 app.use(express.json());
 
 app.use(router);
-
+app.use(gradeRouter);
 const startServer = async ()=>{
 try {
   await sequelize.authenticate();
